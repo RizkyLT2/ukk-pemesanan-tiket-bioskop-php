@@ -5,7 +5,10 @@
 
     
 
-        $query = "SELECT * FROM tbl_siswa";
+        $query = "
+            SELECT * FROM pemesanan 
+            JOIN jadwal on jadwal.id_jadwal = pemesanan.id_jadwal
+        ";
         $stmt = $pdo->query($query);
         $datas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -15,11 +18,11 @@
         <!-- baris judul halaman dan tombol tambah -->
         <div class="row align-items-center">
             <div class="col">
-                <h1>List Data Siswa</h1>
+                <h1>List Data</h1>
             </div>
             <div class="col text-end">
-                <a href="/pages/siswa/create.php" class="btn btn-outline-primary"> 
-                    Tambah Data Siswa
+                <a href="/pages/pemesanan/create.php" class="btn btn-outline-primary"> 
+                    Tambah Data
                 </a>
             </div>
         </div>
@@ -30,9 +33,11 @@
                     <thead>
                         <tr>
                             <th>No.</th>
-                            <th>Nama Siswa</th>
-                            <th>Kelas</th>
-                            <th>No Induk</th>
+                            <th>Jadwal</th>
+                            <th>Nama pemesan</th>
+                            <th>Kursi</th>
+                            <th>Total Harga</th>
+                            <th>Tanggal Pesan</th>
                             <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
@@ -44,18 +49,23 @@
                                 <?= $key + 1 ?>
                             </td>
                             <td>
-                                <?= $data['nama_siswa'] ?>
+                                <?= $data['tanggal'] ?>
                             </td>
                             <td>
-                                <?= $data['kelas'] ?>
+                                <?= $data['nama_pemesan'] ?>
                             </td>
                             <td>
-                                <?= $data['nomor_induk'] ?>
+                                <?= $data['kursi'] ?>
+                            </td>
+                            <td>
+                                <?= $data['total_harga'] ?>
+                            </td>
+                            <td>
+                                <?= $data['tanggal_pesan'] ?>
                             </td>
                             <td class="text-center">
-                                <a href="/pages/siswa/detail.php?siswa_id=<?= $data['id_siswa'] ?>" class="btn btn-sm btn-outline-info">Detail</a>
-                                <a href="/pages/siswa/edit.php?siswa_id=<?= $data['id_siswa'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
-                                <a href="/pages/siswa/delete.php?siswa_id=<?= $data['id_siswa'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
+                                <a href="/pages/pemesanan/edit.php?id_pemesanan=<?= $data['id_pemesanan'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
+                                <a href="/pages/pemesanan/delete.php?id_pemesanan=<?= $data['id_pemesanan'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
                             </td>
                         </tr>
                         <?php endforeach; ?>

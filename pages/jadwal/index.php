@@ -5,9 +5,12 @@
 
     
 
-        $query = "SELECT * FROM tbl_buku";
+        $query = "
+            SELECT * FROM jadwal 
+            JOIN film on film.id_film = jadwal.id_film
+        ";
         $stmt = $pdo->query($query);
-        $datas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+         $datas= $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     ?>
 
@@ -15,11 +18,11 @@
         <!-- baris judul halaman dan tombol tambah -->
         <div class="row align-items-center">
             <div class="col">
-                <h1>List Data Buku</h1>
+                <h1>List Data Jadwal</h1>
             </div>
             <div class="col text-end">
-                <a href="/pages/books/create.php" class="btn btn-outline-primary"> 
-                    Tambah Data Buku
+                <a href="/pages/jadwal/create.php" class="btn btn-outline-primary"> 
+                    Tambah Data Jadwal
                 </a>
             </div>
         </div>
@@ -31,8 +34,9 @@
                         <tr>
                             <th>No.</th>
                             <th>Judul</th>
-                            <th>Pengarang</th>
-                            <th>Tahun Terbit</th>
+                            <th>Tanggal</th>
+                            <th>Jam</th>
+                            <th>Harga Tiket</th>
                             <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
@@ -47,15 +51,17 @@
                                 <?= $data['judul'] ?>
                             </td>
                             <td>
-                                <?= $data['pengarang'] ?>
+                                <?= $data['tanggal'] ?>
                             </td>
                             <td>
-                                <?= $data['tahun_terbit'] ?>
+                                <?= $data['jam'] ?>
+                            </td>
+                            <td>
+                                <?= $data['harga_tiket'] ?>
                             </td>
                             <td class="text-center">
-                                <a href="/pages/books/detail.php?books_id=<?= $data['id_buku'] ?>" class="btn btn-sm btn-outline-info">Detail</a>
-                                <a href="/pages/books/edit.php?books_id=<?= $data['id_buku'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
-                                <a href="/pages/books/delete.php?books_id=<?= $data['id_buku'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
+                                <a href="/pages/jadwal/edit.php?id_jadwal=<?= $data['id_jadwal'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
+                                <a href="/pages/jadwal/delete.php?id_jadwal=<?= $data['id_jadwal'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
                             </td>
                         </tr>
                         <?php endforeach; ?>

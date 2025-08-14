@@ -5,11 +5,7 @@
 
     
 
-        $query = "
-            SELECT tbl_peminjam.*, tbl_buku.judul, tbl_siswa.nama_siswa FROM tbl_peminjam 
-            join tbl_buku on tbl_peminjam.id_buku = tbl_buku.id_buku
-            join tbl_siswa on tbl_peminjam.id_siswa = tbl_siswa.id_siswa
-        ";
+        $query = "SELECT * FROM film";
         $stmt = $pdo->query($query);
         $datas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -19,11 +15,11 @@
         <!-- baris judul halaman dan tombol tambah -->
         <div class="row align-items-center">
             <div class="col">
-                <h1>List Data</h1>
+                <h1>List Data Film</h1>
             </div>
             <div class="col text-end">
-                <a href="/pages/peminjam/create.php" class="btn btn-outline-primary"> 
-                    Tambah Data
+                <a href="/pages/film/create.php" class="btn btn-outline-primary"> 
+                    Tambah Data Film
                 </a>
             </div>
         </div>
@@ -34,10 +30,10 @@
                     <thead>
                         <tr>
                             <th>No.</th>
-                            <th>Nama Siswa</th>
-                            <th>Judul</th>
-                            <th>status</th>
-                            <th>tanggal Pinjam</th>
+                            <th>judul</th>
+                            <th>deskripsi</th>
+                            <th>durasi</th>
+                            <th>ratting</th>
                             <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
@@ -49,21 +45,21 @@
                                 <?= $key + 1 ?>
                             </td>
                             <td>
-                                <?= $data['nama_siswa'] ?>
-                            </td>
-                            <td>
                                 <?= $data['judul'] ?>
                             </td>
                             <td>
-                                <?= $data['status'] ?>
+                                <?= $data['deskripsi'] ?>
                             </td>
                             <td>
-                                <?= $data['tanggal_pinjam'] ?>
+                                <?= $data['durasi'] ?>
+                            </td>
+                            </td>
+                            <td>
+                                <?= $data['rating'] ?>
                             </td>
                             <td class="text-center">
-                                <a href="/pages/peminjam/detail.php?peminjam_id=<?= $data['id_peminjam'] ?>" class="btn btn-sm btn-outline-info">Detail</a>
-                                <a href="/pages/peminjam/edit.php?peminjam_id=<?= $data['id_peminjam'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
-                                <a href="/pages/peminjam/delete.php?peminjam_id=<?= $data['id_peminjam'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
+                                <a href="/pages/film/edit.php?id_film=<?= $data['id_film'] ?>" class="btn btn-sm btn-outline-warning">Ubah</a>
+                                <a href="/pages/film/delete.php?id_film=<?= $data['id_film'] ?>" class="btn btn-sm btn-outline-danger">Hapus</a>
                             </td>
                         </tr>
                         <?php endforeach; ?>
